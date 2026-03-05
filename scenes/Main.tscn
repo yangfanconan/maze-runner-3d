@@ -1,0 +1,332 @@
+[gd_scene load_steps=8 format=3 uid="uid://main_scene"]
+
+[ext_resource type="Script" path="res://scripts/player/FirstPersonController.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/SkillSystem.gd" id="2_skills"]
+[ext_resource type="Script" path="res://scripts/level/LevelManager.gd" id="3_level"]
+[ext_resource type="Script" path="res://scripts/ui/GameHUD.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/scenes/Main.gd" id="5_main"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.3
+height = 1.6
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 3
+background_color = Color(0.15, 0.15, 0.2, 1)
+ambient_light_source = 2
+reflected_light_source = 2
+
+[node name="Main" type="Node3D"]
+script = ExtResource("5_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.433, 0.25, 0, 0.5, 0.866, -0.5, -0.75, 0.433, 10, 20, 10)
+light_color = Color(1, 0.95, 0.9, 1)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="MazeContainer" type="Node3D" parent="."]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+fov = 75.0
+
+[node name="SkillSystem" type="Node" parent="Player"]
+script = ExtResource("2_skills")
+
+[node name="LevelManager" type="Node" parent="."]
+script = ExtResource("3_level")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="HUD/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer/TopBar"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "关卡 1"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer/TopBar"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "05:00"
+horizontal_alignment = 1
+
+[node name="TimerProgress" type="ProgressBar" parent="HUD/MarginContainer/VBoxContainer/TopBar"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+value = 100.0
+
+[node name="EnergyBar" type="ProgressBar" parent="HUD/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+value = 100.0
+
+[node name="EnergyLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "能量: 100/100"
+horizontal_alignment = 1
+
+[node name="SkillBar" type="HBoxContainer" parent="HUD/MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Skill1" type="Button" parent="HUD/MarginContainer/VBoxContainer/SkillBar"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "1"
+
+[node name="Skill2" type="Button" parent="HUD/MarginContainer/VBoxContainer/SkillBar"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "2"
+
+[node name="Skill3" type="Button" parent="HUD/MarginContainer/VBoxContainer/SkillBar"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "3"
+
+[node name="PauseMenu" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="HUD/PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "游戏暂停"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "继续游戏"
+
+[node name="RestartButton" type="Button" parent="HUD/PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "重新开始"
+
+[node name="MainMenuButton" type="Button" parent="HUD/PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "返回主菜单"
+
+[node name="LevelCompletePanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/LevelCompletePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/LevelCompletePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="HUD/LevelCompletePanel/VBoxContainer"]
+layout_mode = 2
+text = "关卡完成!"
+horizontal_alignment = 1
+
+[node name="StarsLabel" type="Label" parent="HUD/LevelCompletePanel/VBoxContainer"]
+layout_mode = 2
+text = "***"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="HUD/LevelCompletePanel/VBoxContainer"]
+layout_mode = 2
+text = "完成时间: 00:00"
+horizontal_alignment = 1
+
+[node name="NextLevelButton" type="Button" parent="HUD/LevelCompletePanel/VBoxContainer"]
+layout_mode = 2
+text = "下一关"
+
+[node name="MainMenuButton" type="Button" parent="HUD/LevelCompletePanel/VBoxContainer"]
+layout_mode = 2
+text = "返回主菜单"
+
+[node name="GameOverPanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3, 0, 0, 0.7)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="HUD/GameOverPanel/VBoxContainer"]
+layout_mode = 2
+text = "时间耗尽!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD/GameOverPanel/VBoxContainer"]
+layout_mode = 2
+text = "重新开始"
+
+[node name="MainMenuButton" type="Button" parent="HUD/GameOverPanel/VBoxContainer"]
+layout_mode = 2
+text = "返回主菜单"
+
+[node name="TouchControls" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="JoystickLeft" type="Control" parent="HUD/TouchControls"]
+visible = false
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50
+offset_top = -200
+offset_right = 200
+offset_bottom = -50
+grow_vertical = 0
+
+[node name="JoystickRight" type="Control" parent="HUD/TouchControls"]
+visible = false
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200
+offset_top = -200
+offset_right = -50
+offset_bottom = -50
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="SkillButtons" type="HBoxContainer" parent="HUD/TouchControls"]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250
+offset_top = -80
+offset_right = -10
+offset_bottom = -10
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TouchSkill1" type="Button" parent="HUD/TouchControls/SkillButtons"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "1"
+
+[node name="TouchSkill2" type="Button" parent="HUD/TouchControls/SkillButtons"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "2"
+
+[node name="TouchSkill3" type="Button" parent="HUD/TouchControls/SkillButtons"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "3"
+
+[connection signal="pressed" from="HUD/PauseMenu/VBoxContainer/ResumeButton" to="HUD" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="HUD/PauseMenu/VBoxContainer/RestartButton" to="HUD" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="HUD/PauseMenu/VBoxContainer/MainMenuButton" to="HUD" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="HUD/LevelCompletePanel/VBoxContainer/NextLevelButton" to="HUD" method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="HUD/LevelCompletePanel/VBoxContainer/MainMenuButton" to="HUD" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="HUD/GameOverPanel/VBoxContainer/RestartButton" to="HUD" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="HUD/GameOverPanel/VBoxContainer/MainMenuButton" to="HUD" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="HUD/MarginContainer/VBoxContainer/SkillBar/Skill1" to="HUD" method="_on_skill_1_pressed"]
+[connection signal="pressed" from="HUD/MarginContainer/VBoxContainer/SkillBar/Skill2" to="HUD" method="_on_skill_2_pressed"]
+[connection signal="pressed" from="HUD/MarginContainer/VBoxContainer/SkillBar/Skill3" to="HUD" method="_on_skill_3_pressed"]

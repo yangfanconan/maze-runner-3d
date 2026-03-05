@@ -1,0 +1,3 @@
+@echo off
+echo Starting Godot Editor...
+"F:\GODOT\Godot_v4.2-stable_win64.exe\Godot_v4.2-stable_win64.exe"
